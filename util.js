@@ -1,42 +1,32 @@
-const core = require("@actions/core");
-const hashdirectory = require("hashdirectory");
-const crypto = require("crypto");
-const fs = require("fs-extra");
+import * as core from '@actions/core';
+import { createHash } from 'node:crypto';
+import { hashElement } from 'folder-hash';
+import fs from 'fs-extra';
 
 function getHashFromFolder(folders) {
   core.debug(`folders options: ${folders}`);
   const filesPromises = folders.map((item) => fs.pathExists(item));
   // filter exist path
-  return Promise.all(filesPromises).then((existes) => {
+  return Promise.all(filesPromises).then((exists) => {
     folders = folders.filter((_, index) => {
-      return existes[index];
+      return exists[index];
     });
     core.debug(`valid folders ${folders}`);
     if (folders && folders.length > 0) {
       const promises = [];
       folders.forEach((folder) => {
-        promises.push(hashdirectory(folder));
+        promises.push(hashElement(folder));
       });
       return Promise.all(promises).then((data) => {
         core.debug(`folders hash ${data}`);
-        const shasum = crypto.createHash("sha1");
-        shasum.update(data.join(","));
-        return shasum.digest("hex");
+        const shaSum = createHash('sha1');
+        shaSum.update(data.map(({ hash }) => hash).join(','));
+        return shaSum.digest('hex');
       });
     } else {
-      core.info("folders are not exists, set hash to empty");
-      return "";
+      core.info('folders are not exists, set hash to empty');
+      return '';
     }
   });
 }
-exports.getHashFromFolder = getHashFromFolder;
-
-function getInputAsArray(name, options) {
-  return core
-    .getInput(name, options)
-    .split("\n")
-    .map((s) => s.trim())
-    .filter((x) => x !== "");
-}
-
-exports.getInputAsArray = getInputAsArray;
+export { getHashFromFolder };

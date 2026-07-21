@@ -1,8 +1,9 @@
-const core = require("@actions/core");
-const util = require("./util");
+import * as core from '@actions/core';
+import * as util from './util.js';
+
 try {
   core.debug(`start folder-hash`);
-  let pathArr = util.getInputAsArray("path", {
+  const pathArr = core.getMultilineInput('path', {
     required: true,
   });
   core.debug(`paths: ${pathArr}`);
@@ -10,7 +11,7 @@ try {
     .getHashFromFolder(pathArr)
     .then((data) => {
       core.debug(`folder hash ${data}`);
-      core.setOutput("hash", data);
+      core.setOutput('hash', data);
     })
     .catch((error) => {
       core.error(`get hash error: ${error.message}`);

@@ -1,13 +1,14 @@
-const util = require("../util");
+import assert from 'node:assert/strict';
+import test from 'node:test';
 
-test("get folder hash", async () => {
-  const hash = await util.getHashFromFolder(["tests/fixtures/folder-hash"]);
-  expect(hash).toBe("2cd272294a96ccb77798288e7c0eb6672bc47ef7");
+import { getHashFromFolder } from '../util.js';
+
+test('get folder hash', async () => {
+  const hash = await getHashFromFolder(['tests/fixtures/folder-hash']);
+  assert.strictEqual(hash, 'db77ad63e62ed354224cfedf529f1534cbacfb58');
 });
 
-test("get empty folder hash", async () => {
-  const hash = await util.getHashFromFolder([
-    "tests/fixtures/folder-hash-not-exist",
-  ]);
-  expect(hash).toBe("");
+test('get empty folder hash', async () => {
+  const hash = await getHashFromFolder(['tests/fixtures/folder-hash-not-exist']);
+  assert.strictEqual(hash, '');
 });
