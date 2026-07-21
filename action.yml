@@ -1,9 +1,9 @@
 name: 'Folder Hash'
 description: 'Get Folder Unique Hash'
-author: Owen Young
+author: Victor Gryshko
 branding:
   icon: hash
-  color: purple
+  color: green
 inputs:
   path:
     description: 'folder path to hash'

@@ -15,15 +15,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/theowenyoung/folder-hash"
+    "url": "https://github.com/tankist/folder-hash"
   },
   "keywords": [],
-  "author": "",
+  "author": "Victor Gryshko <stalin1945@gmail.com>",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/theowenyoung/folder-hash/issues"
+    "url": "https://github.com/tankist/folder-hash/issues"
   },
-  "homepage": "https://github.com/theowenyoung/folder-hash",
+  "homepage": "https://github.com/tankist/folder-hash",
   "dependencies": {
     "@actions/core": "^3.0.1",
     "@actions/github": "^9.1.1",

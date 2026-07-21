@@ -21,7 +21,7 @@ The hash calculated by folder
 ## Example usage
 
 ```yaml
-uses: theowenyoung/folder-hash@v4
+uses: tankist/folder-hash@v4
 with:
   path: |
     .cache
